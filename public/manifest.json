@@ -1,0 +1,24 @@
+{
+	"name": "Registon English Level Test",
+	"short_name": "Registon Test",
+	"description": "Test your English language proficiency level",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#f97316",
+	"orientation": "portrait-primary",
+	"icons": [
+		{
+			"src": "/registon-icon.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any maskable"
+		},
+		{
+			"src": "/registon-icon.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any maskable"
+		}
+	]
+}

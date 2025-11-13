@@ -7,6 +7,28 @@ export async function POST(request: NextRequest) {
 		const body = await request.json();
 		const { fullName, phoneNumber, finalLevel, completedLevels, score } = body;
 
+		if (!fullName || !phoneNumber || !finalLevel) {
+			return NextResponse.json(
+				{ success: false, error: 'Missing required fields' },
+				{ status: 400 }
+			);
+		}
+
+		if (
+			!process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL ||
+			!process.env.GOOGLE_PRIVATE_KEY ||
+			!process.env.GOOGLE_SHEET_ID
+		) {
+			console.error('Missing Google Sheets configuration');
+			return NextResponse.json(
+				{
+					success: false,
+					error: 'Server configuration error. Please contact administrator.',
+				},
+				{ status: 500 }
+			);
+		}
+
 		const auth = new google.auth.GoogleAuth({
 			credentials: {
 				client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
@@ -63,8 +85,16 @@ export async function POST(request: NextRequest) {
 		});
 	} catch (error) {
 		console.error('Error saving to Google Sheets:', error);
+
+		const errorMessage =
+			error instanceof Error ? error.message : 'Unknown error occurred';
+
 		return NextResponse.json(
-			{ success: false, error: 'Failed to save data' },
+			{
+				success: false,
+				error: 'Failed to save data',
+				details: errorMessage,
+			},
 			{ status: 500 }
 		);
 	}

@@ -60,7 +60,7 @@ export default function TestPage({
 
 	const handleAnswerSubmit = async () => {
 		if (selectedAnswer === null) {
-			toast.error('Iltimos, javob tanlang');
+			toast.error('Please select an answer');
 			return;
 		}
 
@@ -78,7 +78,7 @@ export default function TestPage({
 				const nextLevel = getNextLevel(level);
 				if (nextLevel) {
 					toast.success(
-						`Ajoyib! Siz ${level} darajasini yakunladingiz. Keyingi darajaga o'tamiz...`
+						`Excellent! You completed the ${level} level. Moving to the next level...`
 					);
 					dispatch(setCurrentLevel(nextLevel));
 					setTimeout(() => {
@@ -87,12 +87,10 @@ export default function TestPage({
 					}, 1500);
 					return;
 				} else {
-					toast.success('Tabriklaymiz! Barcha testlarni yakunladingiz!');
+					toast.success('Congratulations! You completed all tests!');
 				}
 			} else {
-				toast.info(
-					`Test yakunlandi. Sizning darajangiz: ${level.toUpperCase()}`
-				);
+				toast.info(`Test completed. Your level: ${level.toUpperCase()}`);
 			}
 
 			dispatch(setFinalLevel(level));

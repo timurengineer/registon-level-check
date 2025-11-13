@@ -1,65 +1,129 @@
-import Image from 'next/image';
+'use client';
 
-export default function Home() {
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { validateUserInfo } from '@/lib/validation';
+import { useAppDispatch } from '@/store/hooks';
+import { setUserInfo } from '@/store/userSlice';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { toast } from 'sonner';
+
+export default function HomePage() {
+	const [fullName, setFullName] = useState('');
+	const [phoneNumber, setPhoneNumber] = useState('');
+	const [errors, setErrors] = useState<{
+		fullName?: string;
+		phoneNumber?: string;
+	}>({});
+	const router = useRouter();
+	const dispatch = useAppDispatch();
+
+	const handleSubmit = (e: React.FormEvent) => {
+		e.preventDefault();
+		setErrors({});
+
+		const result = validateUserInfo({ fullName, phoneNumber });
+
+		if (!result.success) {
+			const fieldErrors: { fullName?: string; phoneNumber?: string } = {};
+			result.error.issues.forEach(err => {
+				const field = err.path[0] as 'fullName' | 'phoneNumber';
+				fieldErrors[field] = err.message;
+			});
+			setErrors(fieldErrors);
+			toast.error('Please fill out the form correctly');
+			return;
+		}
+
+		dispatch(
+			setUserInfo({
+				fullName: result.data.fullName,
+				phoneNumber: result.data.phoneNumber,
+			})
+		);
+
+		toast.success('Information saved! Starting the test...');
+
+		router.push('/test/beginner');
+	};
+
 	return (
-		<div className='flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black'>
-			<main className='flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start'>
-				<Image
-					className='dark:invert'
-					src='/next.svg'
-					alt='Next.js logo'
-					width={100}
-					height={20}
-					priority
-				/>
-				<div className='flex flex-col items-center gap-6 text-center sm:items-start sm:text-left'>
-					<h1 className='max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50'>
-						To get started, edit the page.tsx file.
-					</h1>
-					<p className='max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400'>
-						Looking for a starting point or more instructions? Head over to{' '}
-						<a
-							href='https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app'
-							className='font-medium text-zinc-950 dark:text-zinc-50'
-						>
-							Templates
-						</a>{' '}
-						or the{' '}
-						<a
-							href='https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app'
-							className='font-medium text-zinc-950 dark:text-zinc-50'
-						>
-							Learning
-						</a>{' '}
-						center.
+		<div className='min-h-screen flex items-center justify-center bg-blue-50 p-2 xs:p-3 sm:p-4 md:p-8'>
+			<div className='w-full max-w-md p-4 xs:p-5 sm:p-6 md:p-8 bg-white rounded-lg shadow-md'>
+				<div className='flex flex-col items-center mb-3 xs:mb-4 sm:mb-6'>
+					<h2 className='text-lg xs:text-xl sm:text-2xl font-bold text-gray-800 text-center'>
+						Welcome
+					</h2>
+					<p className='text-xs xs:text-sm sm:text-base text-gray-600 text-center'>
+						Enter your full name and phone number
 					</p>
 				</div>
-				<div className='flex flex-col gap-4 text-base font-medium sm:flex-row'>
-					<a
-						className='flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]'
-						href='https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app'
-						target='_blank'
-						rel='noopener noreferrer'
-					>
-						<Image
-							className='dark:invert'
-							src='/vercel.svg'
-							alt='Vercel logomark'
-							width={16}
-							height={16}
+				<form
+					onSubmit={handleSubmit}
+					className='space-y-2.5 xs:space-y-3 sm:space-y-4'
+				>
+					<div className='space-y-1.5 xs:space-y-2'>
+						<Label
+							htmlFor='fullName'
+							className='text-xs xs:text-sm sm:text-base'
+						>
+							Full Name
+						</Label>
+						<Input
+							id='fullName'
+							type='text'
+							placeholder='Enter your full name'
+							value={fullName}
+							onChange={e => {
+								setFullName(e.target.value);
+								if (errors.fullName)
+									setErrors({ ...errors, fullName: undefined });
+							}}
+							required
+							className={`text-xs xs:text-sm sm:text-base focus:ring-orange-300 focus:border-orange-300 h-9 xs:h-10 sm:h-11 ${
+								errors.fullName ? 'border-red-500' : ''
+							}`}
 						/>
-						Deploy Now
-					</a>
-					<a
-						className='flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]'
-						href='https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app'
-						target='_blank'
-						rel='noopener noreferrer'
+						{errors.fullName && (
+							<p className='text-xs text-red-500 mt-1'>{errors.fullName}</p>
+						)}
+					</div>
+					<div className='space-y-1.5 xs:space-y-2'>
+						<Label
+							htmlFor='phoneNumber'
+							className='text-xs xs:text-sm sm:text-base'
+						>
+							Phone Number
+						</Label>
+						<Input
+							id='phoneNumber'
+							type='tel'
+							placeholder='+998 90 123 45 67'
+							value={phoneNumber}
+							onChange={e => {
+								setPhoneNumber(e.target.value);
+								if (errors.phoneNumber)
+									setErrors({ ...errors, phoneNumber: undefined });
+							}}
+							required
+							className={`text-xs xs:text-sm sm:text-base focus:ring-orange-300 focus:border-orange-300 h-9 xs:h-10 sm:h-11 ${
+								errors.phoneNumber ? 'border-red-500' : ''
+							}`}
+						/>
+						{errors.phoneNumber && (
+							<p className='text-xs text-red-500 mt-1'>{errors.phoneNumber}</p>
+						)}
+					</div>
+					<Button
+						type='submit'
+						className='w-full bg-orange-500 text-white hover:bg-orange-600 text-xs xs:text-sm sm:text-base h-9 xs:h-10 sm:h-11'
 					>
-						Documentation
-					</a>
-				</div>
-			</main>
+						Start Test
+					</Button>
+				</form>
+			</div>
 		</div>
 	);
 }

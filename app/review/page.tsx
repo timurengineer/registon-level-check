@@ -62,7 +62,6 @@ export default function ReviewAnswersPage() {
 	return (
 		<div className='min-h-screen bg-blue-50 p-4 sm:p-8'>
 			<div className='max-w-4xl mx-auto'>
-				{/* Header */}
 				<div className='mb-6'>
 					<Button
 						variant='outline'
@@ -89,7 +88,6 @@ export default function ReviewAnswersPage() {
 					</Card>
 				</div>
 
-				{/* Level Selector */}
 				<Card className='mb-6'>
 					<CardHeader>
 						<CardTitle className='text-lg'>Select Level</CardTitle>

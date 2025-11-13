@@ -13,7 +13,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { resetTest } from '@/store/userSlice';
 import { CheckCircle2, Instagram, Send, Trophy } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 export default function ResultPage() {
@@ -23,22 +23,14 @@ export default function ResultPage() {
 		useAppSelector(state => state.user);
 	const [isSaving, setIsSaving] = useState(false);
 	const [saved, setSaved] = useState(false);
+	const [mounted, setMounted] = useState(false);
 	const hasSubmitted = useRef(false);
 
 	useEffect(() => {
-		const resultSaved = localStorage.getItem('test_result_saved');
-		if (resultSaved === 'true') {
-			setSaved(true);
-			return;
-		}
+		setMounted(true);
+	}, []);
 
-		if (finalLevel && !saved && !isSaving && !hasSubmitted.current) {
-			hasSubmitted.current = true;
-			saveResultToGoogleSheets();
-		}
-	}, [finalLevel]);
-
-	const saveResultToGoogleSheets = async () => {
+	const saveResultToGoogleSheets = useCallback(async () => {
 		if (!finalLevel || saved || isSaving) return;
 
 		setIsSaving(true);
@@ -59,29 +51,59 @@ export default function ResultPage() {
 				}),
 			});
 
+			const responseData = await response.json();
+
 			if (response.ok) {
 				setSaved(true);
 				localStorage.setItem('test_result_saved', 'true');
-				toast.success('Natijalaringiz muvaffaqiyatli saqlandi!');
+				toast.success('Your results have been saved successfully!');
 			} else {
-				toast.error('Natijalarni saqlashda xatolik yuz berdi');
+				console.error('Failed to save results:', responseData);
+				toast.error(
+					responseData.error || 'An error occurred while saving results'
+				);
 			}
 		} catch (error) {
 			console.error('Error saving result:', error);
-			toast.error('Natijalarni saqlashda xatolik yuz berdi');
+			const errorMessage =
+				error instanceof Error
+					? error.message
+					: 'An error occurred while saving results';
+			toast.error(errorMessage);
 		} finally {
 			setIsSaving(false);
 		}
-	};
+	}, [
+		finalLevel,
+		saved,
+		isSaving,
+		answers,
+		fullName,
+		phoneNumber,
+		completedLevels,
+	]);
+
+	useEffect(() => {
+		const resultSaved = localStorage.getItem('test_result_saved');
+		if (resultSaved === 'true') {
+			setSaved(true);
+			return;
+		}
+
+		if (finalLevel && !saved && !isSaving && !hasSubmitted.current) {
+			hasSubmitted.current = true;
+			saveResultToGoogleSheets();
+		}
+	}, [finalLevel, saved, isSaving, saveResultToGoogleSheets]);
 
 	const handleRestart = () => {
-		toast.info('Test qayta boshlanmoqda...');
-		localStorage.removeItem('test_result_saved'); // Clear the flag when restarting
+		toast.info('Restarting test...');
+		localStorage.removeItem('test_result_saved');
 		dispatch(resetTest());
 		router.push('/');
 	};
 
-	if (!finalLevel) {
+	if (!mounted || !finalLevel) {
 		return (
 			<div className='min-h-screen flex items-center justify-center'>
 				<Card>
@@ -162,7 +184,7 @@ export default function ResultPage() {
 					)}
 					<div className='border-t pt-3 xs:pt-4 mt-3 xs:mt-4'>
 						<p className='text-center text-xs xs:text-sm text-gray-600 mb-2 xs:mb-3'>
-							Bizning ijtimoiy tarmoqlarimizga qo&apos;shiling:
+							Follow us on social media:
 						</p>
 						<div className='flex flex-col xs:flex-row justify-center gap-2 xs:gap-3 sm:gap-4'>
 							<a

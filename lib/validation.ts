@@ -6,19 +6,16 @@ const phoneRegex = /^(\+?998)?[0-9]{9}$/;
 export const userInfoSchema = z.object({
 	fullName: z
 		.string()
-		.min(3, "Ism kamida 3 ta belgidan iborat bo'lishi kerak")
-		.max(50, 'Ism 50 ta belgidan oshmasligi kerak')
+		.min(3, 'Name must be at least 3 characters long')
+		.max(50, 'Name must not exceed 50 characters')
 		.regex(
 			/^[a-zA-Z\s'-]+$/,
-			"Ism faqat harflar, probel, apostrof va defisdan iborat bo'lishi kerak"
+			'Name must only contain letters, spaces, apostrophes and hyphens'
 		)
 		.transform(val => val.trim()),
 	phoneNumber: z
 		.string()
-		.regex(
-			phoneRegex,
-			"Telefon raqam formati noto'g'ri (masalan: +998901234567)"
-		)
+		.regex(phoneRegex, 'Invalid phone number format (example: +998901234567)')
 		.transform(val => {
 			let cleaned = val.replace(/\D/g, '');
 			if (cleaned.startsWith('998')) {
