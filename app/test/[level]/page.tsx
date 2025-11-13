@@ -31,32 +31,42 @@ export default function TestPage({
 	const dispatch = useAppDispatch();
 	const { answers } = useAppSelector(state => state.user);
 
-	const [currentQuestion, setCurrentQuestion] = useState(0);
-	const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-	const [isLoading, setIsLoading] = useState(false);
-
 	const { level } = use(params);
 	const questions = getLevelQuestions(level);
 	const currentAnswers = useMemo(() => answers[level] || [], [answers, level]);
 
-	useEffect(() => {
-		if (
-			currentAnswers.length > 0 &&
-			currentAnswers.length < questions.length &&
-			currentQuestion === 0
-		) {
-			setCurrentQuestion(currentAnswers.length);
-			setSelectedAnswer(null);
+	// Calculate initial question index based on existing answers
+	const initialQuestion = useMemo(() => {
+		if (currentAnswers.length > 0 && currentAnswers.length < questions.length) {
+			return currentAnswers.length;
 		}
-	}, [currentAnswers.length, questions.length, currentQuestion]);
+		return 0;
+	}, [currentAnswers.length, questions.length]);
 
+	const [currentQuestion, setCurrentQuestion] = useState(initialQuestion);
+	const [isLoading, setIsLoading] = useState(false);
+
+	// Calculate initial selected answer based on existing answers
+	const initialSelectedAnswer = useMemo(() => {
+		if (currentAnswers[currentQuestion] !== undefined) {
+			return currentAnswers[currentQuestion];
+		}
+		return null;
+	}, [currentAnswers, currentQuestion]);
+
+	const [selectedAnswer, setSelectedAnswer] = useState<number | null>(
+		initialSelectedAnswer
+	);
+
+	// Sync selected answer when question changes
 	useEffect(() => {
 		if (currentAnswers[currentQuestion] !== undefined) {
 			setSelectedAnswer(currentAnswers[currentQuestion]);
 		} else {
 			setSelectedAnswer(null);
 		}
-	}, [currentQuestion, currentAnswers]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [currentQuestion]);
 
 	const handleAnswerSubmit = async () => {
 		if (selectedAnswer === null) {

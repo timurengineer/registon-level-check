@@ -206,14 +206,6 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 This project is private and proprietary.
 
-## 👨‍💻 Author
-
-**Registon Language Center**
-
-- Website: [Registon LC](https://registon-level-check.vercel.app)
-- Telegram: [@registan_buxoro](https://t.me/registan_buxoro)
-- Instagram: [@registan.bukhara](https://www.instagram.com/registan.bukhara)
-
 ## 🙏 Acknowledgments
 
 - [Next.js](https://nextjs.org/) - The React framework
@@ -221,11 +213,3 @@ This project is private and proprietary.
 - [Radix UI](https://www.radix-ui.com/) - Unstyled, accessible components
 - [Redux Toolkit](https://redux-toolkit.js.org/) - State management
 - [Google APIs](https://github.com/googleapis/google-api-nodejs-client) - Google Sheets integration
-
-## 📞 Support
-
-For support, email support@registonlc.com or join our Telegram channel.
-
----
-
-Made with ❤️ by Registon Language Center

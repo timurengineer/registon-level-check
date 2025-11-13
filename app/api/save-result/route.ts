@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function POST(request: NextRequest) {
 	try {
 		const body = await request.json();
-		const { fullName, phoneNumber, finalLevel, completedLevels, score } = body;
+		const { fullName, phoneNumber, finalLevel, score } = body;
 
 		if (!fullName || !phoneNumber || !finalLevel) {
 			return NextResponse.json(
