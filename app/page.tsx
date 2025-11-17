@@ -11,10 +11,12 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 export default function HomePage() {
-	const [fullName, setFullName] = useState('');
+	const [firstName, setFirstName] = useState('');
+	const [lastName, setLastName] = useState('');
 	const [phoneNumber, setPhoneNumber] = useState('');
 	const [errors, setErrors] = useState<{
-		fullName?: string;
+		firstName?: string;
+		lastName?: string;
 		phoneNumber?: string;
 	}>({});
 	const router = useRouter();
@@ -24,12 +26,16 @@ export default function HomePage() {
 		e.preventDefault();
 		setErrors({});
 
-		const result = validateUserInfo({ fullName, phoneNumber });
+		const result = validateUserInfo({ firstName, lastName, phoneNumber });
 
 		if (!result.success) {
-			const fieldErrors: { fullName?: string; phoneNumber?: string } = {};
+			const fieldErrors: {
+				firstName?: string;
+				lastName?: string;
+				phoneNumber?: string;
+			} = {};
 			result.error.issues.forEach(err => {
-				const field = err.path[0] as 'fullName' | 'phoneNumber';
+				const field = err.path[0] as 'firstName' | 'lastName' | 'phoneNumber';
 				fieldErrors[field] = err.message;
 			});
 			setErrors(fieldErrors);
@@ -39,7 +45,8 @@ export default function HomePage() {
 
 		dispatch(
 			setUserInfo({
-				fullName: result.data.fullName,
+				firstName: result.data.firstName,
+				lastName: result.data.lastName,
 				phoneNumber: result.data.phoneNumber,
 			})
 		);
@@ -57,7 +64,7 @@ export default function HomePage() {
 						Welcome
 					</h2>
 					<p className='text-xs xs:text-sm sm:text-base text-gray-600 text-center'>
-						Enter your full name and phone number
+						Enter your first name, last name and phone number
 					</p>
 				</div>
 				<form
@@ -66,28 +73,54 @@ export default function HomePage() {
 				>
 					<div className='space-y-1.5 xs:space-y-2'>
 						<Label
-							htmlFor='fullName'
+							htmlFor='firstName'
 							className='text-xs xs:text-sm sm:text-base'
 						>
-							Full Name
+							First Name
 						</Label>
 						<Input
-							id='fullName'
+							id='firstName'
 							type='text'
-							placeholder='Enter your full name'
-							value={fullName}
+							placeholder='Enter your first name'
+							value={firstName}
 							onChange={e => {
-								setFullName(e.target.value);
-								if (errors.fullName)
-									setErrors({ ...errors, fullName: undefined });
+								setFirstName(e.target.value);
+								if (errors.firstName)
+									setErrors({ ...errors, firstName: undefined });
 							}}
 							required
 							className={`text-xs xs:text-sm sm:text-base focus:ring-orange-300 focus:border-orange-300 h-9 xs:h-10 sm:h-11 ${
-								errors.fullName ? 'border-red-500' : ''
+								errors.firstName ? 'border-red-500' : ''
 							}`}
 						/>
-						{errors.fullName && (
-							<p className='text-xs text-red-500 mt-1'>{errors.fullName}</p>
+						{errors.firstName && (
+							<p className='text-xs text-red-500 mt-1'>{errors.firstName}</p>
+						)}
+					</div>
+					<div className='space-y-1.5 xs:space-y-2'>
+						<Label
+							htmlFor='lastName'
+							className='text-xs xs:text-sm sm:text-base'
+						>
+							Last Name
+						</Label>
+						<Input
+							id='lastName'
+							type='text'
+							placeholder='Enter your last name'
+							value={lastName}
+							onChange={e => {
+								setLastName(e.target.value);
+								if (errors.lastName)
+									setErrors({ ...errors, lastName: undefined });
+							}}
+							required
+							className={`text-xs xs:text-sm sm:text-base focus:ring-orange-300 focus:border-orange-300 h-9 xs:h-10 sm:h-11 ${
+								errors.lastName ? 'border-red-500' : ''
+							}`}
+						/>
+						{errors.lastName && (
+							<p className='text-xs text-red-500 mt-1'>{errors.lastName}</p>
 						)}
 					</div>
 					<div className='space-y-1.5 xs:space-y-2'>

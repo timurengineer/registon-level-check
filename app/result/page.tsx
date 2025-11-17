@@ -19,8 +19,14 @@ import { toast } from 'sonner';
 export default function ResultPage() {
 	const router = useRouter();
 	const dispatch = useAppDispatch();
-	const { fullName, phoneNumber, finalLevel, answers, completedLevels } =
-		useAppSelector(state => state.user);
+	const {
+		firstName,
+		lastName,
+		phoneNumber,
+		finalLevel,
+		answers,
+		completedLevels,
+	} = useAppSelector(state => state.user);
 	const [isSaving, setIsSaving] = useState(false);
 	const [saved, setSaved] = useState(false);
 	const [mounted, setMounted] = useState(false);
@@ -43,7 +49,7 @@ export default function ResultPage() {
 					'Content-Type': 'application/json',
 				},
 				body: JSON.stringify({
-					fullName,
+					fullName: `${firstName} ${lastName}`,
 					phoneNumber,
 					finalLevel,
 					completedLevels,
@@ -78,7 +84,8 @@ export default function ResultPage() {
 		saved,
 		isSaving,
 		answers,
-		fullName,
+		firstName,
+		lastName,
 		phoneNumber,
 		completedLevels,
 	]);
@@ -127,8 +134,8 @@ export default function ResultPage() {
 					</div>
 					<CardTitle className='text-lg xs:text-xl sm:text-2xl md:text-3xl font-bold text-gray-800'>
 						{passedCurrentLevel
-							? `Congratulations, ${fullName}!`
-							: `Test completed, ${fullName}`}
+							? `Congratulations, ${firstName} ${lastName}!`
+							: `Test completed, ${firstName} ${lastName}`}
 					</CardTitle>
 					<CardDescription className='text-xs xs:text-sm sm:text-base md:text-lg mt-1.5 xs:mt-2'>
 						{passedCurrentLevel

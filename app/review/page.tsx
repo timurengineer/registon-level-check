@@ -16,7 +16,7 @@ import { useState } from 'react';
 
 export default function ReviewAnswersPage() {
 	const router = useRouter();
-	const { answers, completedLevels, fullName } = useAppSelector(
+	const { answers, completedLevels, firstName, lastName } = useAppSelector(
 		state => state.user
 	);
 	const [selectedLevel, setSelectedLevel] = useState<Level | null>(
@@ -80,7 +80,8 @@ export default function ReviewAnswersPage() {
 										Review Your Answers
 									</CardTitle>
 									<CardDescription>
-										{fullName} - Check your responses and learn from mistakes
+										{firstName} {lastName} - Check your responses and learn from
+										mistakes
 									</CardDescription>
 								</div>
 							</div>

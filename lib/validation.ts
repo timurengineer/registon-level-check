@@ -4,13 +4,22 @@ import { z } from 'zod';
 const phoneRegex = /^(\+?998)?[0-9]{9}$/;
 
 export const userInfoSchema = z.object({
-	fullName: z
+	firstName: z
 		.string()
-		.min(3, 'Name must be at least 3 characters long')
-		.max(50, 'Name must not exceed 50 characters')
+		.min(2, 'First name must be at least 2 characters long')
+		.max(30, 'First name must not exceed 30 characters')
 		.regex(
 			/^[a-zA-Z\s'-]+$/,
-			'Name must only contain letters, spaces, apostrophes and hyphens'
+			'First name must only contain letters, spaces, apostrophes and hyphens'
+		)
+		.transform(val => val.trim()),
+	lastName: z
+		.string()
+		.min(2, 'Last name must be at least 2 characters long')
+		.max(30, 'Last name must not exceed 30 characters')
+		.regex(
+			/^[a-zA-Z\s'-]+$/,
+			'Last name must only contain letters, spaces, apostrophes and hyphens'
 		)
 		.transform(val => val.trim()),
 	phoneNumber: z

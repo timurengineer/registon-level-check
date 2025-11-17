@@ -3,7 +3,8 @@ import { Level } from '@/lib/questions';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface UserState {
-	fullName: string;
+	firstName: string;
+	lastName: string;
 	phoneNumber: string;
 	currentLevel: Level | null;
 	completedLevels: Level[];
@@ -15,7 +16,8 @@ interface UserState {
 }
 
 const initialState: UserState = {
-	fullName: '',
+	firstName: '',
+	lastName: '',
 	phoneNumber: '',
 	currentLevel: null,
 	completedLevels: [],
@@ -30,9 +32,14 @@ const userSlice = createSlice({
 	reducers: {
 		setUserInfo: (
 			state,
-			action: PayloadAction<{ fullName: string; phoneNumber: string }>
+			action: PayloadAction<{
+				firstName: string;
+				lastName: string;
+				phoneNumber: string;
+			}>
 		) => {
-			state.fullName = action.payload.fullName;
+			state.firstName = action.payload.firstName;
+			state.lastName = action.payload.lastName;
 			state.phoneNumber = action.payload.phoneNumber;
 			state.testStarted = true;
 		},
