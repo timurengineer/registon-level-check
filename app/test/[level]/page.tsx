@@ -35,7 +35,6 @@ export default function TestPage({
 	const questions = getLevelQuestions(level);
 	const currentAnswers = useMemo(() => answers[level] || [], [answers, level]);
 
-	// Calculate initial question index based on existing answers
 	const initialQuestion = useMemo(() => {
 		if (currentAnswers.length > 0 && currentAnswers.length < questions.length) {
 			return currentAnswers.length;
@@ -46,7 +45,6 @@ export default function TestPage({
 	const [currentQuestion, setCurrentQuestion] = useState(initialQuestion);
 	const [isLoading, setIsLoading] = useState(false);
 
-	// Calculate initial selected answer based on existing answers
 	const initialSelectedAnswer = useMemo(() => {
 		if (currentAnswers[currentQuestion] !== undefined) {
 			return currentAnswers[currentQuestion];
@@ -58,7 +56,6 @@ export default function TestPage({
 		initialSelectedAnswer
 	);
 
-	// Sync selected answer when question changes
 	useEffect(() => {
 		if (currentAnswers[currentQuestion] !== undefined) {
 			setSelectedAnswer(currentAnswers[currentQuestion]);
@@ -105,7 +102,7 @@ export default function TestPage({
 
 			dispatch(setFinalLevel(level));
 			setTimeout(() => {
-				router.push('/result');
+				router.push('/social');
 				setIsLoading(false);
 			}, 1500);
 		} else {

@@ -13,6 +13,7 @@ interface UserState {
 	};
 	finalLevel: Level | null;
 	testStarted: boolean;
+	socialMediaConnected: boolean;
 }
 
 const initialState: UserState = {
@@ -24,6 +25,7 @@ const initialState: UserState = {
 	answers: {},
 	finalLevel: null,
 	testStarted: false,
+	socialMediaConnected: false,
 };
 
 const userSlice = createSlice({
@@ -64,6 +66,9 @@ const userSlice = createSlice({
 		setFinalLevel: (state, action: PayloadAction<Level>) => {
 			state.finalLevel = action.payload;
 		},
+		setSocialMediaConnected: state => {
+			state.socialMediaConnected = true;
+		},
 		resetTest: state => {
 			clearState();
 			if (typeof window !== 'undefined') {
@@ -80,6 +85,7 @@ export const {
 	addAnswer,
 	completeLevel,
 	setFinalLevel,
+	setSocialMediaConnected,
 	resetTest,
 } = userSlice.actions;
 

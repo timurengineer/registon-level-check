@@ -11,7 +11,7 @@ import {
 import { calculateScore } from '@/lib/questions';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { resetTest } from '@/store/userSlice';
-import { CheckCircle2, Instagram, Send, Trophy } from 'lucide-react';
+import { CheckCircle2, Trophy } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -26,6 +26,7 @@ export default function ResultPage() {
 		finalLevel,
 		answers,
 		completedLevels,
+		socialMediaConnected,
 	} = useAppSelector(state => state.user);
 	const [isSaving, setIsSaving] = useState(false);
 	const [saved, setSaved] = useState(false);
@@ -35,6 +36,13 @@ export default function ResultPage() {
 	useEffect(() => {
 		setMounted(true);
 	}, []);
+
+	useEffect(() => {
+		if (mounted && !socialMediaConnected) {
+			toast.error('Please connect to social media first');
+			router.push('/social');
+		}
+	}, [mounted, socialMediaConnected, router]);
 
 	const saveResultToGoogleSheets = useCallback(async () => {
 		if (!finalLevel || saved || isSaving) return;
@@ -189,35 +197,6 @@ export default function ResultPage() {
 							✓ Results successfully saved
 						</div>
 					)}
-					<div className='border-t pt-3 xs:pt-4 mt-3 xs:mt-4'>
-						<p className='text-center text-xs xs:text-sm text-gray-600 mb-2 xs:mb-3'>
-							Follow us on social media:
-						</p>
-						<div className='flex flex-col xs:flex-row justify-center gap-2 xs:gap-3 sm:gap-4'>
-							<a
-								href='https://t.me/registan_buxoro'
-								target='_blank'
-								rel='noopener noreferrer'
-								className='flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors'
-							>
-								<Send className='w-4 h-4 xs:w-5 xs:h-5' />
-								<span className='font-medium text-xs xs:text-sm sm:text-base'>
-									Telegram
-								</span>
-							</a>
-							<a
-								href='https://www.instagram.com/registan.bukhara'
-								target='_blank'
-								rel='noopener noreferrer'
-								className='flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-2 bg-linear-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-colors'
-							>
-								<Instagram className='w-4 h-4 xs:w-5 xs:h-5' />
-								<span className='font-medium text-xs xs:text-sm sm:text-base'>
-									Instagram
-								</span>
-							</a>
-						</div>
-					</div>
 					<div className='flex flex-col xs:flex-row gap-2 xs:gap-3'>
 						<Button
 							onClick={() => router.push('/review')}
