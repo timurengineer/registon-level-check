@@ -57,24 +57,21 @@ export default function HomePage() {
 	};
 
 	return (
-		<div className='min-h-screen flex items-center justify-center bg-blue-50 p-2 xs:p-3 sm:p-4 md:p-8'>
-			<div className='w-full max-w-md p-4 xs:p-5 sm:p-6 md:p-8 bg-white rounded-lg shadow-md'>
-				<div className='flex flex-col items-center mb-3 xs:mb-4 sm:mb-6'>
-					<h2 className='text-lg xs:text-xl sm:text-2xl font-bold text-gray-800 text-center'>
+		<div className='min-h-screen flex items-center justify-center bg-blue-50 p-4 sm:p-6 md:p-8'>
+			<div className='w-full max-w-md p-6 sm:p-8 md:p-10 bg-white rounded-lg shadow-md'>
+				<div className='flex flex-col items-center mb-6 sm:mb-8'>
+					<h2 className='text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 text-center'>
 						Welcome
 					</h2>
-					<p className='text-xs xs:text-sm sm:text-base text-gray-600 text-center'>
+					<p className='text-base sm:text-lg md:text-xl text-gray-600 text-center mt-2'>
 						Enter your first name, last name and phone number
 					</p>
 				</div>
-				<form
-					onSubmit={handleSubmit}
-					className='space-y-2.5 xs:space-y-3 sm:space-y-4'
-				>
-					<div className='space-y-1.5 xs:space-y-2'>
+				<form onSubmit={handleSubmit} className='space-y-5 sm:space-y-6'>
+					<div className='space-y-2'>
 						<Label
 							htmlFor='firstName'
-							className='text-xs xs:text-sm sm:text-base'
+							className='text-base sm:text-lg font-medium'
 						>
 							First Name
 						</Label>
@@ -89,18 +86,18 @@ export default function HomePage() {
 									setErrors({ ...errors, firstName: undefined });
 							}}
 							required
-							className={`text-xs xs:text-sm sm:text-base focus:ring-orange-300 focus:border-orange-300 h-9 xs:h-10 sm:h-11 ${
+							className={`text-base sm:text-lg focus:ring-orange-300 focus:border-orange-300 h-12 sm:h-14 ${
 								errors.firstName ? 'border-red-500' : ''
 							}`}
 						/>
 						{errors.firstName && (
-							<p className='text-xs text-red-500 mt-1'>{errors.firstName}</p>
+							<p className='text-sm text-red-500 mt-1'>{errors.firstName}</p>
 						)}
 					</div>
-					<div className='space-y-1.5 xs:space-y-2'>
+					<div className='space-y-2'>
 						<Label
 							htmlFor='lastName'
-							className='text-xs xs:text-sm sm:text-base'
+							className='text-base sm:text-lg font-medium'
 						>
 							Last Name
 						</Label>
@@ -115,18 +112,18 @@ export default function HomePage() {
 									setErrors({ ...errors, lastName: undefined });
 							}}
 							required
-							className={`text-xs xs:text-sm sm:text-base focus:ring-orange-300 focus:border-orange-300 h-9 xs:h-10 sm:h-11 ${
+							className={`text-base sm:text-lg focus:ring-orange-300 focus:border-orange-300 h-12 sm:h-14 ${
 								errors.lastName ? 'border-red-500' : ''
 							}`}
 						/>
 						{errors.lastName && (
-							<p className='text-xs text-red-500 mt-1'>{errors.lastName}</p>
+							<p className='text-sm text-red-500 mt-1'>{errors.lastName}</p>
 						)}
 					</div>
-					<div className='space-y-1.5 xs:space-y-2'>
+					<div className='space-y-2'>
 						<Label
 							htmlFor='phoneNumber'
-							className='text-xs xs:text-sm sm:text-base'
+							className='text-base sm:text-lg font-medium'
 						>
 							Phone Number
 						</Label>
@@ -141,17 +138,17 @@ export default function HomePage() {
 									setErrors({ ...errors, phoneNumber: undefined });
 							}}
 							required
-							className={`text-xs xs:text-sm sm:text-base focus:ring-orange-300 focus:border-orange-300 h-9 xs:h-10 sm:h-11 ${
+							className={`text-base sm:text-lg focus:ring-orange-300 focus:border-orange-300 h-12 sm:h-14 ${
 								errors.phoneNumber ? 'border-red-500' : ''
 							}`}
 						/>
 						{errors.phoneNumber && (
-							<p className='text-xs text-red-500 mt-1'>{errors.phoneNumber}</p>
+							<p className='text-sm text-red-500 mt-1'>{errors.phoneNumber}</p>
 						)}
 					</div>
 					<Button
 						type='submit'
-						className='w-full bg-orange-500 text-white hover:bg-orange-600 text-xs xs:text-sm sm:text-base h-9 xs:h-10 sm:h-11'
+						className='w-full bg-orange-500 text-white hover:bg-orange-600 text-lg sm:text-xl h-12 sm:h-14 font-semibold'
 					>
 						Start Test
 					</Button>

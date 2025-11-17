@@ -134,53 +134,51 @@ export default function ResultPage() {
 	const passedCurrentLevel = finalScore >= 75;
 
 	return (
-		<div className='min-h-screen flex items-center justify-center bg-blue-50 p-2 xs:p-3 sm:p-4 md:p-8'>
-			<Card className='w-full max-w-2xl p-3 xs:p-4 sm:p-6 md:p-8 bg-white rounded-lg shadow-md'>
-				<CardHeader className='text-center p-3 xs:p-4 sm:p-6'>
-					<div className='flex justify-center mb-3 xs:mb-4'>
-						<Trophy className='w-12 h-12 xs:w-16 xs:h-16 sm:w-20 sm:h-20 text-orange-500' />
+		<div className='min-h-screen flex items-center justify-center bg-blue-50 p-4 sm:p-6 md:p-8'>
+			<Card className='w-full max-w-2xl p-6 sm:p-8 md:p-10 bg-white rounded-lg shadow-md'>
+				<CardHeader className='text-center p-4 sm:p-6'>
+					<div className='flex justify-center mb-4 sm:mb-6'>
+						<Trophy className='w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 text-orange-500' />
 					</div>
-					<CardTitle className='text-lg xs:text-xl sm:text-2xl md:text-3xl font-bold text-gray-800'>
+					<CardTitle className='text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800'>
 						{passedCurrentLevel
 							? `Congratulations, ${firstName} ${lastName}!`
 							: `Test completed, ${firstName} ${lastName}`}
 					</CardTitle>
-					<CardDescription className='text-xs xs:text-sm sm:text-base md:text-lg mt-1.5 xs:mt-2'>
+					<CardDescription className='text-base sm:text-lg md:text-xl mt-3 sm:mt-4'>
 						{passedCurrentLevel
 							? 'You successfully completed the test'
 							: 'Your current level has been determined'}
 					</CardDescription>
 				</CardHeader>
-				<CardContent className='space-y-3 xs:space-y-4 sm:space-y-6 p-3 xs:p-4 sm:p-6'>
-					<div className='bg-orange-100 rounded-lg p-3 xs:p-4 sm:p-6 text-center'>
-						<h3 className='text-base xs:text-lg sm:text-xl md:text-2xl font-semibold mb-1.5 xs:mb-2'>
+				<CardContent className='space-y-5 sm:space-y-6 md:space-y-8 p-4 sm:p-6'>
+					<div className='bg-orange-100 rounded-lg p-5 sm:p-6 md:p-8 text-center'>
+						<h3 className='text-xl sm:text-2xl md:text-3xl font-semibold mb-2 sm:mb-3'>
 							Your Level:
 						</h3>
-						<p className='text-2xl xs:text-3xl sm:text-4xl font-bold text-orange-500 uppercase'>
+						<p className='text-4xl sm:text-5xl md:text-6xl font-bold text-orange-500 uppercase'>
 							{finalLevel}
 						</p>
 						{!passedCurrentLevel && (
 							<p className='text-xs xs:text-sm text-gray-600 mt-1.5 xs:mt-2'></p>
 						)}
 					</div>
-					<div className='space-y-2 xs:space-y-3'>
-						<h4 className='font-semibold text-sm xs:text-base sm:text-lg'>
-							Final Results:
-						</h4>
+					<div className='space-y-3 sm:space-y-4'>
+						<h4 className='font-semibold text-lg sm:text-xl'>Final Results:</h4>
 						{completedLevels.map(level => {
 							const score = calculateScore(answers[level] || [], level);
 							return (
 								<div
 									key={level}
-									className='flex items-center justify-between p-2 xs:p-2.5 sm:p-3 bg-orange-50 rounded-lg'
+									className='flex items-center justify-between p-3 sm:p-4 bg-orange-50 rounded-lg'
 								>
-									<div className='flex items-center gap-2 xs:gap-3'>
-										<CheckCircle2 className='w-4 h-4 xs:w-5 xs:h-5 text-green-500' />
-										<span className='font-medium capitalize text-xs xs:text-sm sm:text-base'>
+									<div className='flex items-center gap-3 sm:gap-4'>
+										<CheckCircle2 className='w-5 h-5 sm:w-6 sm:h-6 text-green-500' />
+										<span className='font-medium capitalize text-base sm:text-lg'>
 											{level}
 										</span>
 									</div>
-									<span className='font-semibold text-xs xs:text-sm sm:text-base'>
+									<span className='font-semibold text-base sm:text-lg'>
 										{score.toFixed(0)}%
 									</span>
 								</div>
@@ -188,26 +186,26 @@ export default function ResultPage() {
 						})}
 					</div>
 					{isSaving && (
-						<div className='text-center text-xs xs:text-sm text-gray-600'>
+						<div className='text-center text-sm sm:text-base text-gray-600'>
 							Saving results...
 						</div>
 					)}
 					{saved && (
-						<div className='text-center text-xs xs:text-sm text-green-600 font-medium'>
+						<div className='text-center text-sm sm:text-base text-green-600 font-medium'>
 							✓ Results successfully saved
 						</div>
 					)}
-					<div className='flex flex-col xs:flex-row gap-2 xs:gap-3'>
+					<div className='flex flex-col sm:flex-row gap-3 sm:gap-4'>
 						<Button
 							onClick={() => router.push('/review')}
 							variant='outline'
-							className='flex-1 border-orange-500 text-orange-500 hover:bg-orange-50 text-xs xs:text-sm sm:text-base h-9 xs:h-10 sm:h-11'
+							className='flex-1 border-orange-500 text-orange-500 hover:bg-orange-50 text-lg sm:text-xl h-12 sm:h-14 font-semibold'
 						>
 							Review Answers
 						</Button>
 						<Button
 							onClick={handleRestart}
-							className='flex-1 bg-orange-500 text-white hover:bg-orange-600 text-xs xs:text-sm sm:text-base h-9 xs:h-10 sm:h-11'
+							className='flex-1 bg-orange-500 text-white hover:bg-orange-600 text-lg sm:text-xl h-12 sm:h-14 font-semibold'
 						>
 							Restart
 						</Button>

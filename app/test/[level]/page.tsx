@@ -127,30 +127,30 @@ export default function TestPage({
 	}
 
 	return (
-		<div className='min-h-screen flex items-center justify-center bg-blue-50 p-2 xs:p-3 sm:p-4 md:p-8'>
-			<Card className='w-full max-w-2xl p-3 xs:p-4 sm:p-6 md:p-8 bg-white rounded-lg shadow-md'>
-				<CardHeader className='p-3 xs:p-4 sm:p-6'>
-					<div className='flex justify-between items-center mb-3 xs:mb-4'>
-						<span className='text-xs xs:text-sm font-medium text-orange-500'>
+		<div className='min-h-screen flex items-center justify-center bg-blue-50 p-4 sm:p-6 md:p-8'>
+			<Card className='w-full max-w-2xl p-6 sm:p-8 md:p-10 bg-white rounded-lg shadow-md'>
+				<CardHeader className='p-4 sm:p-6'>
+					<div className='flex justify-between items-center mb-4 sm:mb-6'>
+						<span className='text-sm sm:text-base md:text-lg font-semibold text-orange-500'>
 							{level.toUpperCase()}
 						</span>
-						<span className='text-xs xs:text-sm font-medium text-orange-500'>
+						<span className='text-sm sm:text-base md:text-lg font-semibold text-orange-500'>
 							Question {currentQuestion + 1} / {questions.length}
 						</span>
 					</div>
-					<CardTitle className='text-base xs:text-lg sm:text-xl md:text-2xl font-bold text-gray-800'>
+					<CardTitle className='text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 leading-relaxed'>
 						{question.question}
 					</CardTitle>
-					<div className='w-full bg-gray-200 rounded-full h-1.5 xs:h-2 mt-3 xs:mt-4'>
+					<div className='w-full bg-gray-200 rounded-full h-2 sm:h-3 mt-4 sm:mt-6'>
 						<div
-							className='bg-orange-500 h-1.5 xs:h-2 rounded-full transition-all duration-300'
+							className='bg-orange-500 h-2 sm:h-3 rounded-full transition-all duration-300'
 							style={{
 								width: `${((currentQuestion + 1) / questions.length) * 100}%`,
 							}}
 						/>
 					</div>
 				</CardHeader>
-				<CardContent className='space-y-2.5 xs:space-y-3 sm:space-y-4 p-3 xs:p-4 sm:p-6'>
+				<CardContent className='space-y-4 sm:space-y-5 p-4 sm:p-6'>
 					<RadioGroup
 						value={selectedAnswer !== null ? selectedAnswer.toString() : ''}
 						onValueChange={value => setSelectedAnswer(parseInt(value))}
@@ -158,7 +158,7 @@ export default function TestPage({
 						{question.options.map((option, index) => (
 							<div
 								key={index}
-								className={`flex items-center space-x-2 xs:space-x-3 border-2 rounded-lg p-2.5 xs:p-3 sm:p-4 cursor-pointer transition-colors ${
+								className={`flex items-center space-x-3 sm:space-x-4 border-2 rounded-lg p-4 sm:p-5 cursor-pointer transition-colors ${
 									selectedAnswer === index
 										? 'bg-orange-100 border-orange-500'
 										: 'hover:bg-orange-50'
@@ -168,11 +168,11 @@ export default function TestPage({
 								<RadioGroupItem
 									value={index.toString()}
 									id={`option-${index}`}
-									className='checked:bg-orange-500 checked:border-orange-500'
+									className='checked:bg-orange-500 checked:border-orange-500 w-5 h-5 sm:w-6 sm:h-6'
 								/>
 								<Label
 									htmlFor={`option-${index}`}
-									className='flex-1 cursor-pointer text-xs xs:text-sm sm:text-base text-gray-800'
+									className='flex-1 cursor-pointer text-base sm:text-lg text-gray-800'
 								>
 									{option}
 								</Label>
@@ -182,7 +182,7 @@ export default function TestPage({
 					<Button
 						onClick={handleAnswerSubmit}
 						disabled={selectedAnswer === null || isLoading}
-						className='w-full bg-orange-500 text-white hover:bg-orange-600 text-xs xs:text-sm sm:text-base h-9 xs:h-10 sm:h-11'
+						className='w-full bg-orange-500 text-white hover:bg-orange-600 text-lg sm:text-xl h-12 sm:h-14 font-semibold'
 					>
 						{isLoading
 							? 'Loading...'
