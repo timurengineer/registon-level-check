@@ -3,7 +3,8 @@ import { Level } from './questions';
 const STORAGE_KEY = 'registon_test_state';
 
 export interface PersistedState {
-	fullName: string;
+	firstName: string;
+	lastName: string;
 	phoneNumber: string;
 	currentLevel: Level | null;
 	completedLevels: Level[];
@@ -12,6 +13,7 @@ export interface PersistedState {
 	};
 	finalLevel: Level | null;
 	testStarted: boolean;
+	socialMediaConnected: boolean;
 }
 
 export const loadState = (): PersistedState | undefined => {
@@ -26,6 +28,18 @@ export const loadState = (): PersistedState | undefined => {
 		}
 
 		const state = JSON.parse(serializedState);
+
+		if (state.fullName && !state.firstName) {
+			const nameParts = state.fullName.split(' ');
+			state.firstName = nameParts[0] || '';
+			state.lastName = nameParts.slice(1).join(' ') || '';
+			delete state.fullName;
+		}
+
+		if (state.socialMediaConnected === undefined) {
+			state.socialMediaConnected = false;
+		}
+
 		return state;
 	} catch (err) {
 		console.error('Error loading state from localStorage:', err);
