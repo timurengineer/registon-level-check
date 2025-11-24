@@ -25,6 +25,10 @@ export default function SocialMediaPage() {
 		}
 	}, [finalLevel, router]);
 
+	useEffect(() => {
+		localStorage.removeItem('testResults');
+	}, []);
+
 	const handleConnect = (platform: 'telegram' | 'instagram') => {
 		setSelectedPlatform(platform);
 		setIsConnecting(true);
@@ -62,6 +66,10 @@ export default function SocialMediaPage() {
 					</CardTitle>
 					<p className='text-base sm:text-lg md:text-xl text-gray-600'>
 						Connect with us on social media to see your test results
+					</p>
+					<p className='text-base sm:text-lg md:text-xl text-red-500 mt-2'>
+						Test natijasini ko'rish uchun bizning ijtimoiy tarmoqlarimizga obuna
+						bo'ling
 					</p>
 				</CardHeader>
 				<CardContent className='space-y-6 sm:space-y-8 p-4 sm:p-6'>

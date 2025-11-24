@@ -7,7 +7,7 @@ import { validateUserInfo } from '@/lib/validation';
 import { useAppDispatch } from '@/store/hooks';
 import { setUserInfo } from '@/store/userSlice';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 export default function HomePage() {
@@ -21,6 +21,23 @@ export default function HomePage() {
 	}>({});
 	const router = useRouter();
 	const dispatch = useAppDispatch();
+
+	useEffect(() => {
+		if (!phoneNumber) {
+			setPhoneNumber('+998');
+		}
+	}, []);
+
+	const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		let value = e.target.value;
+		if (!value.startsWith('+998')) {
+			value = '+998' + value.replace(/^\+998/, '');
+		}
+		setPhoneNumber(value);
+		if (errors.phoneNumber) {
+			setErrors({ ...errors, phoneNumber: undefined });
+		}
+	};
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
@@ -130,13 +147,9 @@ export default function HomePage() {
 						<Input
 							id='phoneNumber'
 							type='tel'
-							placeholder='+998 90 123 45 67'
+							placeholder='+998901234567'
 							value={phoneNumber}
-							onChange={e => {
-								setPhoneNumber(e.target.value);
-								if (errors.phoneNumber)
-									setErrors({ ...errors, phoneNumber: undefined });
-							}}
+							onChange={handlePhoneNumberChange}
 							required
 							className={`text-base sm:text-lg focus:ring-orange-300 focus:border-orange-300 h-12 sm:h-14 ${
 								errors.phoneNumber ? 'border-red-500' : ''
