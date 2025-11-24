@@ -68,8 +68,8 @@ export default function SocialMediaPage() {
 						Connect with us on social media to see your test results
 					</p>
 					<p className='text-base sm:text-lg md:text-xl text-red-500 mt-2'>
-						Test natijasini ko'rish uchun bizning ijtimoiy tarmoqlarimizga obuna
-						bo'ling
+						Test natijasini ko&#39;rish uchun bizning ijtimoiy tarmoqlarimizga
+						obuna bo&#39;ling
 					</p>
 				</CardHeader>
 				<CardContent className='space-y-6 sm:space-y-8 p-4 sm:p-6'>
@@ -83,7 +83,7 @@ export default function SocialMediaPage() {
 						<button
 							onClick={() => handleConnect('telegram')}
 							disabled={isConnecting}
-							className={`flex flex-col items-center justify-center gap-4 sm:gap-5 p-6 sm:p-8 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none ${
+							className={`flex flex-col items-center justify-center gap-4 sm:gap-5 p-6 sm:p-8 bg-linear-to-br from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none ${
 								selectedPlatform === 'telegram' ? 'ring-4 ring-blue-300' : ''
 							}`}
 						>
@@ -99,7 +99,7 @@ export default function SocialMediaPage() {
 						<button
 							onClick={() => handleConnect('instagram')}
 							disabled={isConnecting}
-							className={`flex flex-col items-center justify-center gap-4 sm:gap-5 p-6 sm:p-8 bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500 text-white rounded-lg hover:from-pink-600 hover:via-purple-600 hover:to-indigo-600 transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none ${
+							className={`flex flex-col items-center justify-center gap-4 sm:gap-5 p-6 sm:p-8 bg-linear-to-br from-pink-500 via-purple-500 to-indigo-500 text-white rounded-lg hover:from-pink-600 hover:via-purple-600 hover:to-indigo-600 transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none ${
 								selectedPlatform === 'instagram' ? 'ring-4 ring-pink-300' : ''
 							}`}
 						>

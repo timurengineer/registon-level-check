@@ -7,13 +7,13 @@ import { validateUserInfo } from '@/lib/validation';
 import { useAppDispatch } from '@/store/hooks';
 import { setUserInfo } from '@/store/userSlice';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { toast } from 'sonner';
 
 export default function HomePage() {
 	const [firstName, setFirstName] = useState('');
 	const [lastName, setLastName] = useState('');
-	const [phoneNumber, setPhoneNumber] = useState('');
+	const [phoneNumber, setPhoneNumber] = useState('+998');
 	const [errors, setErrors] = useState<{
 		firstName?: string;
 		lastName?: string;
@@ -21,12 +21,6 @@ export default function HomePage() {
 	}>({});
 	const router = useRouter();
 	const dispatch = useAppDispatch();
-
-	useEffect(() => {
-		if (!phoneNumber) {
-			setPhoneNumber('+998');
-		}
-	}, []);
 
 	const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		let value = e.target.value;
